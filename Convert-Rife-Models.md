@@ -55,9 +55,9 @@ timestep = timestep.float()
   - Delete
   ```
   if training == False:
-  channel = x.shape[1] // 2
-  img0 = x[:, :channel]
-  img1 = x[:, channel:]
+      channel = x.shape[1] // 2
+      img0 = x[:, :channel]
+      img1 = x[:, channel:]
 ```
     
   - This redefines the image variable, and we do not want this.
