@@ -121,7 +121,7 @@ rife.Warp                 warp_207                  2 1 166_splitncnn_2 353 354 
 ```
 
    - Repeat until every Pow operator is gone.
-   - Done! you can now run the model with the binary <a href=https://github.com/TNTwise/rife-ncnn-vulkan/releases/latest>here</a>, nihui's won't work as it is not compiled with the MemoryData operator.
+   - Done! you can now run the model with the binary <a href=https://github.com/TNTwise/Rife-Vulkan-Models/releases/tag/models>here</a>, nihui's won't work as it is not compiled with the MemoryData operator.
 
 # Resources:
 https://github.com/styler00dollar/VSGAN-tensorrt-docker/issues/37<br/>
