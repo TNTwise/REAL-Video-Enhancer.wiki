@@ -1,4 +1,4 @@
-# Converting Rife Models
+# Setup
 
   - First, we need to clone the Rife github.
     ```git clone https://github.com/hzwer/Practical-RIFE.git && cd Practical-RIFE```
@@ -66,6 +66,7 @@ timestep = timestep.float()
     ```python3 inference_img.py --img 0.png 2.png --exp 1```
   - Go to convertmodel.com, select the onnx file outputed, and check simplify, optimize and generate fp16 model.
   - Download the bin and param file
+## Cropping
   - In the param file, fix the cropping by replacing every Pow operator with warp, and replace every corresponding BinaryOp operator to rife.Warp like so:
     ```
     BinaryOp                 Pow_189                  2 1 in0_splitncnn_3 335 336 0=6
