@@ -44,8 +44,8 @@ timestep = timestep.float()
     ```
     If applicable: (<v4.6)
     ```
-    wf0 = f0**flow[:, :2]
-    wf1 = f1**flow[:, 2:4]
+    wf0 = warp(f0, flow[:, :2])
+    wf1 = warp(f1, flow[:, 2:4])
     ```
     - to
     ```
