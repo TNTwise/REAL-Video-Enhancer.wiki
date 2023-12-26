@@ -71,6 +71,7 @@ timestep = timestep.float()
   - Run code with test images provided
     ```python3 inference_img.py --img 0.png 2.png --exp 1```
   - Go to convertmodel.com, select the onnx file outputed, and check simplify, optimize and generate fp16 model.
+  - <img src="https://github.com/TNTwise/REAL-Video-Enhancer/blob/main/Screenshots/convertModel.com.png?raw=true"/>
   - Download the bin and param file
 ## Cropping
   - In the param file, fix the cropping by replacing every Pow operator with warp, and replace every corresponding BinaryOp operator to rife.Warp like so:
