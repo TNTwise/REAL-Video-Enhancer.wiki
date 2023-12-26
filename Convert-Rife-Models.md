@@ -23,11 +23,10 @@ opset_version=11,
 input_names=["in0", "in1", "in2"],
 output_names=["out0"],)
 ```
-
+<img src="https://github.com/TNTwise/REAL-Video-Enhancer/blob/main/Screenshots/addExport.png?raw=true"/>
 
   - Edit the IFnet file:
   - When calling forward in IFnet, remove the x and replace with img0,img1
-  - copy ```x = torch.cat((img0,img1),1)``` to top of forward function, this recalculates the x that we removed from the function call
   - Delete
   ```
   if training == False:
@@ -35,13 +34,15 @@ output_names=["out0"],)
       img0 = x[:, :channel]
       img1 = x[:, channel:]
 ```
-    
+  - <img src="https://github.com/TNTwise/REAL-Video-Enhancer/blob/main/Screenshots/replaceX.png?raw=true"/>
   - This redefines the image variable, and we do not want this.
+  - copy ```x = torch.cat((img0,img1),1)``` to top of forward function, this recalculates the x that we removed from the function call
   - Replace timestep
 ```
 timestep = (x[:, :1].clone() * 0 + 1) * timestep
 timestep = timestep.float()
 ```
+  - <img src="https://github.com/TNTwise/REAL-Video-Enhancer/blob/main/Screenshots/recalculateX.png?raw=true"/>
   - Replace warp
     ```
     warped_img0 = warp(img0, flow[:, :2])
