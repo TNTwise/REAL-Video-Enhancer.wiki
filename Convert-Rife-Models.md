@@ -26,6 +26,15 @@ output_names=["out0"],)
   - Edit the IFnet file:
   - When calling forward in IFnet, remove the x and replace with img0,img1
   - copy ```x = torch.cat((img0,img1),1)``` to top of forward function, this recalculates the x that we removed from the function call
+  - Delete
+  ```
+  if training == False:
+      channel = x.shape[1] // 2
+      img0 = x[:, :channel]
+      img1 = x[:, channel:]
+```
+    
+  - This redefines the image variable, and we do not want this.
   - Replace timestep
 ```
 timestep = (x[:, :1].clone() * 0 + 1) * timestep
@@ -52,15 +61,7 @@ timestep = timestep.float()
     wf0 = f0**flow[:, 1:2]
     wf1 = f1**flow[:, 1:2]
     ```
-  - Delete
-  ```
-  if training == False:
-      channel = x.shape[1] // 2
-      img0 = x[:, :channel]
-      img1 = x[:, channel:]
-```
-    
-  - This redefines the image variable, and we do not want this.
+  
   - at the return statement at the bottom, delete the line, and write `return merged[3]`
   - Run code with test images provided
     ```python3 inference_img.py --img 0.png 2.png --exp 1```
