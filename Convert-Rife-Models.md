@@ -122,8 +122,11 @@ rife.Warp                 warp_207                  2 1 166_splitncnn_2 353 354 
 ```
 
    - Repeat until every Pow operator is gone.
+   - Rename bin and param files to flownet.bin and flownet.param
    - Done! you can now run the model with the binary <a href=https://github.com/TNTwise/Rife-Vulkan-Models/releases/tag/models>here</a>, nihui's won't work as it is not compiled with the MemoryData operator.
-
+   - To use with REAL Video Enhancer, move the model to:
+   - AppImage: ```~/.local/share/REAL-Video-Enhancer/models/rife/```
+   - Flatpak: ```~/.var/app/io.github.tntwise.REAL-Video-Enhancer/models/rife/```
 # Resources:
 https://github.com/styler00dollar/VSGAN-tensorrt-docker/issues/37<br/>
 https://github.com/nihui/rife-ncnn-vulkan/issues/50#issuecomment-1229203013<br/>
