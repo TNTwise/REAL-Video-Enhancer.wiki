@@ -23,8 +23,9 @@ opset_version=11,
 input_names=["in0", "in1", "in2"],
 output_names=["out0"],)
 ```
-<img src="https://github.com/TNTwise/REAL-Video-Enhancer/blob/main/Screenshots/addExport.png?raw=true"/>
 
+
+  - <img src="https://github.com/TNTwise/REAL-Video-Enhancer/blob/main/Screenshots/addExport.png?raw=true"/>
   - Edit the IFnet file:
   - When calling forward in IFnet, remove the x and replace with img0,img1
   - Delete
