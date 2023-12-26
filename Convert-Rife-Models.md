@@ -9,6 +9,7 @@
 ## Convert To ONNX
   - Edit the file RIFE_HDV3.py in the train_log directory with any text editor
   - delete the call to self.flownet in the inference function.
+<img src="https://github.com/TNTwise/REAL-Video-Enhancer/blob/main/Screenshots/DeleteFlownet.png?raw=true"/>
   - Add this code in the inference function before return merged[3]:
 ```
 test_input = torch.rand(1, 3, 256, 256)
@@ -22,6 +23,7 @@ opset_version=11,
 input_names=["in0", "in1", "in2"],
 output_names=["out0"],)
 ```
+
 
   - Edit the IFnet file:
   - When calling forward in IFnet, remove the x and replace with img0,img1
