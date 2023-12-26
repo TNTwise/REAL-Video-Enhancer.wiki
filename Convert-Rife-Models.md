@@ -9,19 +9,20 @@
 ## Convert To ONNX
   - Edit the file RIFE_HDV3.py in the train_log directory with any text editor
   - delete the call to self.flownet in the inference function.
-<img src="https://github.com/TNTwise/REAL-Video-Enhancer/blob/main/Screenshots/DeleteFlownet.png?raw=true"/>
+  - <img src="https://github.com/TNTwise/REAL-Video-Enhancer/blob/main/Screenshots/DeleteFlownet.png?raw=true"/>
   - Add this code in the inference function before return merged[3]:
+
 ```
-test_input = torch.rand(1, 3, 256, 256)
-timestep = torch.Tensor([0.5])
-torch.onnx.export(
-self.flownet,
-(test_input,test_input, torch.Tensor([0.5])),
-"rife.onnx",
-verbose=False,
-opset_version=11,
-input_names=["in0", "in1", "in2"],
-output_names=["out0"],)
+  test_input = torch.rand(1, 3, 256, 256)
+  timestep = torch.Tensor([0.5])
+  torch.onnx.export(
+  self.flownet,
+  (test_input,test_input, torch.Tensor([0.5])),
+  "rife.onnx",
+  verbose=False,
+  opset_version=11,
+  input_names=["in0", "in1", "in2"],
+  output_names=["out0"],)
 ```
 
 
