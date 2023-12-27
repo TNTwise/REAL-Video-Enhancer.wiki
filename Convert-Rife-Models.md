@@ -1,4 +1,4 @@
-# Setup
+## Setup
 
   - First, we need to clone the Rife github.
     ```git clone https://github.com/hzwer/Practical-RIFE.git && cd Practical-RIFE```
@@ -70,6 +70,7 @@ timestep = timestep.float()
   - at the return statement at the bottom, delete the line, and write `return merged[3]`
   - Run code with test images provided
     ```python3 inference_img.py --img 0.png 2.png --exp 1```
+## Convert onnx to ncnn  
   - Go to convertmodel.com, select the onnx file outputed, and check simplify, optimize and generate fp16 model.
   - <img src="https://github.com/TNTwise/REAL-Video-Enhancer/blob/main/Screenshots/convertModel.com.png?raw=true"/>
   - Download the bin and param file
