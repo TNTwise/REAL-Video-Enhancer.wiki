@@ -85,11 +85,11 @@ timestep = timestep.float()
   - Do this for every instance of Pow
   - Fix cropping by going from this:
 ```
-#1,0 / 1,2 = [:, :3]
+#1,0 / 1,3 = [:, :3]
 Crop                     Slice_188                1 1 325_splitncnn_7 335 -23309=1,0 -23310=1,3 -23311=1,0
 rife.Warp                 warp_189                  2 1 in0_splitncnn_3 335 336 0=6
 
-#1,0 / 1,2 = [:, 1:4]
+#1,1 / 1,1 = [:, 1:4]
 Crop                     Slice_194                1 1 325_splitncnn_6 341 -23309=1,1 -23310=1,4 -23311=1,0
 rife.Warp                warp_195                  2 1 in1_splitncnn_3 341 342 0=6
 ```
@@ -108,11 +108,11 @@ rife.Warp                warp_195                  2 1 in1_splitncnn_3 341 342 0
   - If you are converting > 4.6 Crop the other warp function
 
 ```
-#1,0 / 1,2 = [:, 1:2]
+#1,1 / 1,2 = [:, 1:2]
 Crop                     Slice_200                1 1 325_splitncnn_5 347 -23309=1,1 -23310=1,2 -23311=1,0
 rife.Warp                 warp_201                  2 1 154_splitncnn_2 347 348 0=6
 
-#1,0 / 1,2 = [:, 1:2]
+#1,1 / 1,2 = [:, 1:2]
 Crop                     Slice_206                1 1 325_splitncnn_4 353 -23309=1,1 -23310=1,2 -23311=1,0
 rife.Warp                 warp_207                  2 1 166_splitncnn_2 353 354 0=6
 ```
@@ -122,7 +122,7 @@ rife.Warp                 warp_207                  2 1 166_splitncnn_2 353 354 
 Crop                     Slice_200                1 1 325_splitncnn_5 347 -23309=1,0 -23310=1,2 -23311=1,0
 rife.Warp                 warp_201                  2 1 154_splitncnn_2 347 348 0=6
 
-#1,0 / 1,2 = [:, 2:4]
+#1,2 / 1,4 = [:, 2:4]
 Crop                     Slice_206                1 1 325_splitncnn_4 353 -23309=1,2 -23310=1,4 -23311=1,0
 rife.Warp                 warp_207                  2 1 166_splitncnn_2 353 354 0=6
 ```
