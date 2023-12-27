@@ -127,7 +127,7 @@ Crop                     Slice_206                1 1 325_splitncnn_4 353 -23309
 rife.Warp                 warp_207                  2 1 166_splitncnn_2 353 354 0=6
 ```
 
-   - Repeat until every Pow operator is gone.
+   - Repeat until every warp is cropped.
    - Rename bin and param files to flownet.bin and flownet.param
    - Done! you can now run the model with the binary <a href=https://github.com/TNTwise/Rife-Vulkan-Models/releases/tag/models>here</a>, nihui's won't work as it is not compiled with the MemoryData operator.
    - To use with REAL Video Enhancer, move the model to:
