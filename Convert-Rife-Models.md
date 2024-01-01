@@ -73,7 +73,7 @@ return flow_list, mask_list[3], merged
 ```
 to
 ```
-merged[3
+merged[3]
 ```
   - ```wget https://github.com/TNTwise/Rife-NCNN-Model-Comparisons/blob/main/0.png?raw=true && wget https://github.com/TNTwise/Rife-NCNN-Model-Comparisons/blob/main/2.png?raw=true```
   - Run code with test images provided
