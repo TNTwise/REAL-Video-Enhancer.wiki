@@ -68,6 +68,7 @@ timestep = timestep.float()
     ```
   
   - at the return statement at the bottom, delete the line, and write `return merged[3]`
+  - ```wget https://github.com/TNTwise/Rife-NCNN-Model-Comparisons/blob/main/0.png?raw=true && wget https://github.com/TNTwise/Rife-NCNN-Model-Comparisons/blob/main/2.png?raw=true```
   - Run code with test images provided
     ```python3 inference_img.py --img 0.png 2.png --exp 1```
 ## Convert onnx to ncnn  
