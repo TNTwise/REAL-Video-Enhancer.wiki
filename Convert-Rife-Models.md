@@ -75,7 +75,9 @@ to
 ```
 merged[3]
 ```
-  - ```wget https://github.com/TNTwise/Rife-NCNN-Model-Comparisons/blob/main/0.png?raw=true && wget https://github.com/TNTwise/Rife-NCNN-Model-Comparisons/blob/main/2.png?raw=true```
+```
+wget https://raw.githubusercontent.com/TNTwise/Rife-NCNN-Model-Comparisons/c053eaf9b51fa07467954d4d8ed1cf752b1fd68b/0.png && wget https://raw.githubusercontent.com/TNTwise/Rife-NCNN-Model-Comparisons/c053eaf9b51fa07467954d4d8ed1cf752b1fd68b/2.png
+```
   - Run code with test images provided
     ```python3 inference_img.py --img 0.png 2.png --exp 1```
 ## Convert onnx to ncnn  
