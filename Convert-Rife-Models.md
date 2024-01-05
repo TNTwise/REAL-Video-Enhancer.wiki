@@ -13,16 +13,16 @@
   - Add this code in the inference function before return merged[3]:
 
 ```
-  test_input = torch.rand(1, 3, 256, 256)
-  timestep = torch.Tensor([0.5])
-  torch.onnx.export(
-  self.flownet,
-  (test_input,test_input, torch.Tensor([0.5])),
-  "rife.onnx",
-  verbose=False,
-  opset_version=11,
-  input_names=["in0", "in1", "in2"],
-  output_names=["out0"],)
+     test_input = torch.rand(1, 3, 256, 256)
+     timestep = torch.Tensor([0.5])
+     torch.onnx.export(
+self.flownet,
+(test_input,test_input, torch.Tensor([0.5])),
+"rife.onnx",
+verbose=False,
+opset_version=11,
+input_names=["in0", "in1", "in2"],
+output_names=["out0"],)
 ```
 
 
