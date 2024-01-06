@@ -1,3 +1,11 @@
+
+# Common questions
+ ### Why ncnn-vulkan?
+ - ncnn is portable and easy to package, while also being universal between NVIDIA/AMD/Intel gpus.
+ ### Any plans to support pytorch or vapoursynth?
+ - Yes, I plan on working on support for both those platforms, but it is difficult to support pytorch without access to a NVIDIA gpu. Vapoursynth is difficult due to many vapoursynth programs are not made with Linux in mind.
+ 
+
 # Issues
 
 ### Video Exporting
