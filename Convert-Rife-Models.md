@@ -73,7 +73,7 @@ return flow_list, mask_list[3], merged
 ```
 to
 ```
-merged[3]
+return merged[3]
 ```
 ```
 wget https://raw.githubusercontent.com/TNTwise/Rife-NCNN-Model-Comparisons/c053eaf9b51fa07467954d4d8ed1cf752b1fd68b/0.png && wget https://raw.githubusercontent.com/TNTwise/Rife-NCNN-Model-Comparisons/c053eaf9b51fa07467954d4d8ed1cf752b1fd68b/2.png
