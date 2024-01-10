@@ -28,7 +28,7 @@ output_names=["out0"],)
 ```
 test_input = torch.rand(1, 3, 256, 256)
         timestep = torch.Tensor([1])
-        mod = torch.jit.trace(self.flownet,(test_input,test_input,timestep)) 
+        mod = torch.jit.trace(self.flownet,(test_input,test_input,torch.Tensor([1]))) 
         mod.save('rife.pt)
 
 ```
