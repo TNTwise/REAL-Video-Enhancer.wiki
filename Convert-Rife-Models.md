@@ -24,8 +24,12 @@ opset_version=11,
 input_names=["in0", "in1", "in2"],
 output_names=["out0"],)
 ```
-
-
+  - if you are exporting with pnnx:
+```
+test_input = torch.rand(1, 3, 256, 256)
+        timestep = torch.Tensor([1])
+        mod = torch.jit.trace(self.flownet,(test_input,test_input,timestep))
+```
   - <img src="https://github.com/TNTwise/REAL-Video-Enhancer/blob/main/Screenshots/addExport.png?raw=true"/>
   - Edit the IFnet file:
   - When calling forward in IFnet, remove the x and replace with img0,img1
