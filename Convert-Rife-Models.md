@@ -72,6 +72,11 @@ timestep = timestep.float()
     wf0 = f0**flow[:, 1:2]
     wf1 = f1**flow[:, 1:2]
     ```
+    if using pnnx to convert:
+    ```
+    wf0 = f0**flow[:, 1:2]
+    wf1 = f1**flow[:, 2:3]
+    ```
   
   - at the return statement at the bottom, delete the line, and write `return merged[3]`
 ```
@@ -90,6 +95,12 @@ wget https://raw.githubusercontent.com/TNTwise/Rife-NCNN-Model-Comparisons/c053e
   - Go to convertmodel.com, select the onnx file outputed, and check simplify, optimize and generate fp16 model.
   - <img src="https://github.com/TNTwise/REAL-Video-Enhancer/blob/main/Screenshots/convertModel.com.png?raw=true"/>
   - Download the bin and param file
+
+## Convert to ncnn with pnnx:
+    ```
+    ./pnnx rife.pt inputshape=[1,3,256,256],[1,3,256,256],[1] fp16=1 optlevel=2
+    ```
+
 ## Cropping param file
   - In the param file, fix the cropping by replacing every Pow operator with warp, and replace every corresponding BinaryOp operator to rife.Warp like so:
     ```
@@ -143,7 +154,27 @@ rife.Warp                 warp_201                  2 1 154_splitncnn_2 347 348 
 Crop                     Slice_206                1 1 325_splitncnn_4 353 -23309=1,2 -23310=1,4 -23311=1,0
 rife.Warp                 warp_207                  2 1 166_splitncnn_2 353 354 0=6
 ```
-
+## if pnnx:
+```
+BinaryOp                 pow_43                   2 1 4 201 202 0=6
+Crop                     slice_120                1 1 199 203 -23310=1,4 -23311=1,0 -23309=1,1
+BinaryOp                 pow_44                   2 1 12 203 204 0=6
+Crop                     slice_121                1 1 198 205 -23310=1,2 -23311=1,0 -23309=1,1
+BinaryOp                 pow_45                   2 1 40 205 206 0=6
+Crop                     slice_122                1 1 197 207 -23310=1,3 -23311=1,0 -23309=1,2
+BinaryOp                 pow_46                   2 1 32 207 208 0=6
+```
+to
+```
+Crop                     slice_119                1 1 200 201 -23310=1,2 -23311=1,0 -23309=1,0
+rife.Warp                warp_43                   2 1 4 201 202 0=6
+Crop                     slice_120                1 1 199 203 -23310=1,4 -23311=1,0 -23309=1,2
+rife.Warp                warp_44                   2 1 12 203 204 0=6
+Crop                     slice_121                1 1 198 205 -23310=1,2 -23311=1,0 -23309=1,2
+rife.Warp                warp_45                   2 1 40 205 206 0=6
+Crop                     slice_122                1 1 197 207 -23310=1,4 -23311=1,0 -23309=1,2
+rife.Warp                warp_46                   2 1 32 207 208 0=6
+```
    - Repeat until every warp is cropped.
    - Rename bin and param files to flownet.bin and flownet.param
    - Done! you can now run the model with the binary <a href=https://github.com/TNTwise/Rife-Vulkan-Models/releases/tag/models>here</a>, nihui's won't work as it is not compiled with the MemoryData operator.
