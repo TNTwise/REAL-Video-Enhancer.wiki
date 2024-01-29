@@ -97,9 +97,9 @@ wget https://raw.githubusercontent.com/TNTwise/Rife-NCNN-Model-Comparisons/c053e
   - Download the bin and param file
 
 ## Convert to ncnn with pnnx:
-    ```
+```
     ./pnnx rife.pt inputshape=[1,3,256,256],[1,3,256,256],[1] fp16=1 optlevel=2
-    ```
+```
 
 ## Cropping param file
   - In the param file, fix the cropping by replacing every Pow operator with warp, and replace every corresponding BinaryOp operator to rife.Warp like so:
