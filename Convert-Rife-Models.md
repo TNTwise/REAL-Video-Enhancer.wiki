@@ -98,7 +98,7 @@ wget https://raw.githubusercontent.com/TNTwise/Rife-NCNN-Model-Comparisons/c053e
 
 ## Convert to ncnn with pnnx:
 ```
-    ./pnnx rife.pt inputshape=[1,3,256,256],[1,3,256,256],[1] fp16=1 optlevel=2
+./pnnx rife.pt inputshape=[1,3,256,256],[1,3,256,256],[1] fp16=1 optlevel=2
 ```
 
 ## Cropping param file
