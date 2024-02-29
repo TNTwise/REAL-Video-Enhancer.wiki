@@ -177,6 +177,7 @@ rife.Warp                warp_46                   2 1 32 207 208 0=6
 ```
    - Repeat until every warp is cropped.
    - Rename bin and param files to flownet.bin and flownet.param
+   - Put the models in a folder called rife-v4-something, It has to include rife-v4 as rife-ncnn-vulkan chooses what kind of model it is based on the name.
    - Done! you can now run the model with the binary <a href=https://github.com/TNTwise/Rife-Vulkan-Models/releases/tag/models>here</a>, nihui's won't work as it is not compiled with the MemoryData operator.
    - To use with REAL Video Enhancer, move the model to:
    - AppImage: ```~/.local/share/REAL-Video-Enhancer/models/rife/```
