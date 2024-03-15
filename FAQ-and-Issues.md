@@ -5,7 +5,7 @@
  ### Any plans to support pytorch or vapoursynth?
  - Yes, I plan on working on support for both those platforms, but it is difficult to support pytorch without access to a NVIDIA gpu. Vapoursynth is difficult due to many vapoursynth programs are not made with Linux in mind.
  ### Why isn't MacOS distributed as a DMG file?
- - I won't Give apple 100 dollars so I can get my app signed by them, and notarizing is a pain. Blame apple, not me.
+ - I won't give apple 100 dollars so I can get my app signed by them, and notarizing is a pain. Blame apple, not me.
 
 # Issues
 
