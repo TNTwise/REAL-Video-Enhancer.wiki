@@ -2,8 +2,7 @@
 
   - First, we need to clone the Rife github.
     ```git clone https://github.com/hzwer/Practical-RIFE.git && cd Practical-RIFE```
-  - Install dependencies `pip install torch==1.10.1 torchvision==0.11.2 torchaudio==0.10.1` -note, you will have to be on ubuntu 20.04 (python version 3.8) for it to work, and other pytorch versions dont work with onnx conversion. pnnx conversion should be compatible with all torch versions.
-  - Edit the requrements.txt file, remove torch, torchvision, torchaudio, and install with `pip install -r requirements.txt`
+  - `pip install -r requirements.txt`
   - We will be using the Rife-v4.6 model, but I have added additional information to convert newer models, which you can download here: https://drive.google.com/file/d/1EAbsfY7mjnXNa6RAsATj2ImAEqmHTjbE/view
   - move train_log into the practical rife directory
 ## Convert To ONNX
@@ -85,6 +84,16 @@ return flow_list, mask_list[3], merged
 to
 ```
 return merged[3]
+```
+If you are exporting with onnx, include this in the forward fucntion of the ifblock (excluding class ifblock and def forward lines)
+```
+class IFBlock(nn.Module):
+
+    def forward(self, x, flow=None, scale=1):
+        try:
+            scale = scale.item()
+        except Exception as e:
+            pass
 ```
 ```
 wget https://raw.githubusercontent.com/TNTwise/Rife-NCNN-Model-Comparisons/c053eaf9b51fa07467954d4d8ed1cf752b1fd68b/0.png && wget https://raw.githubusercontent.com/TNTwise/Rife-NCNN-Model-Comparisons/c053eaf9b51fa07467954d4d8ed1cf752b1fd68b/2.png
