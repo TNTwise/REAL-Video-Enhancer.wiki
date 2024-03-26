@@ -9,7 +9,8 @@
    
 ## Speed
   <ul>
-      <li> rife-v4.6, decent for animation, roughly same quality as 2.3 in that aspect. Fastest model in my testing.</li>
+      <li> rife-v4.6, decent for animation, roughly same quality as 2.3 in that aspect./li>
+      <li> rife-v4.15-lite outperforms 4.6 in almost every test, while being slightly faster (for ncnn)  Would recommend the usage of that model.</li>
    </ul>
 
 ## General
