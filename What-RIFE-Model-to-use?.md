@@ -29,7 +29,7 @@
     ```
     python3 render_all.py
     ```
-Time benchmarks of every model:
+Time benchmarks of every model:<br/>
 ncnn: <br/>
 rife 1.2 (rife): 0:00:44 <br/>
 rife 1.5 (rife-hd): 0:01:03<br/>
