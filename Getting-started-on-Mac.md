@@ -1,5 +1,5 @@
 # Installation:
-
+### Note: This has been tested on an arm based Mac, and does work.
  - Download the latest Mac stable from https://github.com/TNTwise/REAL-Video-Enhancer
  - Extract the zip
  - To run the application for the first time, right click on REAL-Video-Enhancer, and hit 'open'.
