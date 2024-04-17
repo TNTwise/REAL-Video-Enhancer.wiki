@@ -7,4 +7,5 @@
  - Done! Now to run the app, click on REAL-Video-Enhancer.
 
 ### Note: This has been tested on an arm based Mac, and does work.
- -  Compiled on x86, but works with arm, idk why as Rosetta wasn't installed) Ncnn does run on macos arm natively, so GUI may be slow, but the important stuff will run as fast as possible.)
+ -  Compiled on x86, but works with arm, idk why as Rosetta wasn't installed.
+ -  Ncnn does run on macos arm natively, so GUI may be slow, but the important stuff will run as fast as possible.
