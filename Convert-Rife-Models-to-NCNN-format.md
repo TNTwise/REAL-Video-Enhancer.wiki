@@ -48,7 +48,12 @@ test_input = torch.rand(1, 3, 256, 256)
 ```
 timestep = (x[:, :1].clone() * 0 + 1) * timestep
 timestep = timestep.float()
+// this is required for newer models, remove to float and clone
+x = torch.cat((img0, img1), 1)
+timestep = (x[:, :1] * 0 + 1) * timestep
+
 ```
+
   - <img src="https://github.com/TNTwise/REAL-Video-Enhancer/blob/main/Screenshots/recalculateX.png?raw=true"/>
   - Replace warp
     ```
