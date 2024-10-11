@@ -1,0 +1,6 @@
+# No HIP GPUs are available 
+ - Add your user to the video and render groups
+ - `sudo usermod -a -G render $USER && sudo usermod -a -G video $USER`
+ - Add these to your .bashrc
+ -  `export HSA_OVERRIDE_GFX_VERSION=10.3.0`
+ - `export HCC_AMDGPU_TARGET=gfx1032`
