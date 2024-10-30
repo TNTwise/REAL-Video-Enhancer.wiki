@@ -74,11 +74,6 @@ timestep = (x[:, :1] * 0 + 1) * timestep
     - to
     ```
     wf0 = f0**flow[:, 1:2]
-    wf1 = f1**flow[:, 1:2]
-    ```
-    if using pnnx to convert:
-    ```
-    wf0 = f0**flow[:, 1:2]
     wf1 = f1**flow[:, 2:3]
     ```
   
@@ -154,8 +149,8 @@ rife.Warp                warp_195                  2 1 in1_splitncnn_3 341 342 0
 Crop                     Slice_200                1 1 325_splitncnn_5 347 -23309=1,1 -23310=1,2 -23311=1,0
 rife.Warp                 warp_201                  2 1 154_splitncnn_2 347 348 0=6
 
-#1,1 / 1,2 = [:, 1:2]
-Crop                     Slice_206                1 1 325_splitncnn_4 353 -23309=1,1 -23310=1,2 -23311=1,0
+#1,1 / 1,2 = [:, 2:3]
+Crop                     Slice_206                1 1 325_splitncnn_4 353 -23309=1,2 -23310=1,3 -23311=1,0
 rife.Warp                 warp_207                  2 1 166_splitncnn_2 353 354 0=6
 ```
   To This:
